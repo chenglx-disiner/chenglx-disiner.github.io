@@ -1,0 +1,4 @@
+AnekOdia, Version 1.003. See AnekOdia-OFL.txt.
+Source: https://github.com/EkType/Anek/tree/34074c6b406f4112e20c7ad10254a6e954d0324b
+Original SHA-256: 673bb6e51b71af1de1f11f9a547a3a58c50a6fa32d480958e1ef0f06980ca45f
+Changes: {'wght': 400, 'wdth': 100}, glyph subset and WOFF2 encoding.

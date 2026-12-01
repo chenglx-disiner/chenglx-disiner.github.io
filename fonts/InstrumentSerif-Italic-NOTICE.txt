@@ -1,0 +1,4 @@
+InstrumentSerif-Italic, Version 1.000; ttfautohint (v1.8.4.7-5d5b);gftools[0.9.27]. See InstrumentSerif-OFL.txt.
+Source: https://github.com/Instrument/instrument-serif/tree/65c0ef225f386a3c7e87570a4aa9cc0262c2fd81
+Original SHA-256: 08939b8bdf534afec24ae0ef5e03f948940cd9a8fe08e7fecbad040e62327385
+Changes: original weight, glyph subset and WOFF2 encoding.

@@ -1,0 +1,4 @@
+CormorantInfant, Version 4.001. See CormorantInfant-OFL.txt.
+Source: https://github.com/CatharsisFonts/Cormorant/tree/6d210fd3550b7358ca62d6ba3e354ec1ec940813
+Original SHA-256: b49346f48e14e3da98a5e327a723ced6b5289ab1cb000468cd954c2822c61018
+Changes: {'wght': 600}, glyph subset and WOFF2 encoding.

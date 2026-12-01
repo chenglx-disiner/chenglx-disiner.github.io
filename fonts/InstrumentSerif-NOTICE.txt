@@ -1,0 +1,3 @@
+Instrument Serif Regular, Version 1.000; ttfautohint (v1.8.4.7-5d5b);gftools[0.9.27]. SIL Open Font License 1.1. See InstrumentSerif-OFL.txt.
+Source: https://github.com/google/fonts/tree/5e0122a40050ed2cc20e9d5c387d19dd13c6c69f/ofl/instrumentserif
+Change: WOFF2 encoding.

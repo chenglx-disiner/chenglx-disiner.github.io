@@ -1,0 +1,4 @@
+Source Han Sans CN Bold, Version 2.005;addfeatures 5.0.0b21. See SourceHanSans-Bold-OFL.txt.
+Source: https://github.com/adobe-fonts/source-han-sans/tree/2.005R
+Original SHA-256: 62383707c086a32f3afd5e293f34c7eff64c7fea31f579fdc6cbe34d920519a6
+Changes: glyph subset and WOFF2 encoding.

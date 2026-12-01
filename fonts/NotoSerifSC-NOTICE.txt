@@ -1,0 +1,4 @@
+NotoSerifSC, Version 2.003-H1;hotconv 1.1.1;makeotfexe 2.6.0. See NotoSerifSC-OFL.txt.
+Source: https://github.com/notofonts/noto-cjk/tree/985fa52c81c1d6692ccdd82bc3656e8fb932fd89
+Original SHA-256: 050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9
+Changes: {'wght': 400}, glyph subset and WOFF2 encoding.

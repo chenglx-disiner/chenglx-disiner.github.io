@@ -1,0 +1,5 @@
+The FangSans web fonts derive from Source Han Sans CN Regular and Medium, version 1.000.
+Copyright © 2014 Adobe Systems Incorporated. All Rights Reserved.
+Source: https://github.com/adobe-fonts/source-han-sans/tree/1.000
+License: Apache License, Version 2.0 (see SourceHanSans-1.000-LICENSE.txt).
+Changes: glyph subset and WOFF2 encoding for the portfolio.

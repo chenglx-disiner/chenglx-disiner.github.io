@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://chenglx-disiner.github.io/sitemap.xml
