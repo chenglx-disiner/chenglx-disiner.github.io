@@ -1,0 +1,86 @@
+:root{--ivory:#f3e9d9;--ink:#100c09}
+.portfolio-pointer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  color: var(--ivory);
+  --pointer-dot: #2cfdff;
+  pointer-events: none;
+}
+
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html[data-portfolio-pointer="active"]:not([data-motion="off"]) .portfolio-pointer[data-visible="true"] {
+    display: block;
+  }
+
+  html[data-portfolio-pointer="active"]:not([data-motion="off"]) :is(body, body *),
+  html[data-portfolio-pointer="active"]:not([data-motion="off"]) dialog[data-portfolio-pointer-host]::backdrop {
+    cursor: none !important;
+  }
+}
+
+.portfolio-pointer[data-shape="diamond"] { --pointer-dot: #fff429; }
+.portfolio-pointer[data-shape="circle"] { --pointer-dot: #ff39d6; }
+.portfolio-pointer[data-shape="triangle"] { --pointer-dot: #2544ff; }
+
+.portfolio-pointer-outline,
+.portfolio-pointer-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+}
+
+.portfolio-pointer-outline svg {
+  position: absolute;
+  top: -19.5px;
+  left: -19.5px;
+  width: 39px;
+  height: 39px;
+  display: block;
+  overflow: visible;
+  stroke-dashoffset: 97.5;
+  transform: perspective(140px) rotateX(var(--pointer-tilt-x, 0deg)) rotateY(var(--pointer-tilt-y, 0deg));
+  scale: var(--pointer-scale, 1);
+  transition: scale 170ms cubic-bezier(.2, .8, .3, 1);
+  /* All outlines share this animation, so swapping shapes keeps its position. */
+  animation: portfolio-pointer-gap 1.65s linear infinite;
+}
+
+.portfolio-pointer[data-mode="link"] { --pointer-scale: .85; }
+.portfolio-pointer[data-mode="artwork"] { --pointer-scale: 1.15; }
+.portfolio-pointer[data-mode="press"] { --pointer-scale: .77; }
+
+.portfolio-pointer [data-cursor-shape] {
+  display: none;
+  stroke-dasharray: 95 5;
+}
+
+.portfolio-pointer[data-shape="square"] [data-cursor-shape="square"],
+.portfolio-pointer[data-shape="diamond"] [data-cursor-shape="diamond"],
+.portfolio-pointer[data-shape="circle"] [data-cursor-shape="circle"],
+.portfolio-pointer[data-shape="triangle"] [data-cursor-shape="triangle"] {
+  display: inline;
+}
+
+@keyframes portfolio-pointer-gap {
+  from { stroke-dashoffset: 97.5; }
+  to { stroke-dashoffset: -2.5; }
+}
+
+.portfolio-pointer-accent span {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--pointer-dot);
+  box-shadow: 0 0 0 .8px var(--ink);
+  transform: translate(-50%, -50%);
+  transition: background-color 110ms linear, transform 170ms cubic-bezier(.2, .8, .3, 1);
+}
+
+.portfolio-pointer[data-mode="press"] .portfolio-pointer-accent span {
+  transform: translate(-50%, -50%) scale(.8);
+}

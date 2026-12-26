@@ -1,0 +1,50 @@
+.portfolio [hidden]{display:none!important}
+.worksIntro{position:relative}
+.type-stage{display:flow-root}
+.system .type-stage{min-height:18.36vw}
+.system .worksIntro h1{width:100%}
+.system .worksIntro>.tiny,.system .worksIntro>.bar{position:relative;z-index:2;pointer-events:none}
+.system .worksIntro>.bar a{pointer-events:auto}
+.celestial{position:absolute;pointer-events:none;z-index:1}
+.celestial canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;mask-image:linear-gradient(transparent,#000 10%,#000 89%,transparent)}
+.celestial button{--tone:#ffe1ae;position:absolute;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;transform:translate(-50%,-50%);width:var(--hit);height:var(--hit);pointer-events:none;border-radius:50%;color:#f6f3eb;overflow:visible;outline-offset:1px}
+.celestial button:nth-of-type(2){--tone:#a9d8ff}
+.celestial button:nth-of-type(3){--tone:#dfdfeb}
+.celestial button span{display:flex;align-items:baseline;gap:.42em;position:absolute;top:50%;left:50%;white-space:nowrap;font:400 clamp(12px,.94vw,18px)/1.4 Han;letter-spacing:.08em;transition:color .2s;pointer-events:none;padding:5px 6px 10px;text-shadow:0 1px 5px #000,0 0 13px #000}
+.celestial sup{color:var(--tone);font-size:.74em;letter-spacing:.05em;transform:translateY(-.46em);opacity:.87}
+.celestial button:is(:hover,:focus-visible,[aria-pressed=true]){opacity:1;color:var(--tone)}
+.celestial button:is(:hover,:focus-visible,[aria-pressed=true]) span:after{content:"";height:1px;position:absolute;bottom:6px;left:7px;right:8px;background:currentColor}
+.celestial button:disabled{opacity:.35;pointer-events:none}
+.index-heading{position:relative;margin:0 var(--pad);z-index:2}
+#showAll{position:absolute;right:2.7em;top:0;height:calc(2.1vw + 1.45em);display:flex;align-items:center;padding:0 .2em;font-size:clamp(12px,.9vw,17px);color:#edd7b0}
+#showAll:hover{opacity:1;text-decoration:underline}
+#showAll:focus-visible{outline-offset:-2px}
+#directory .catalog a:hover{opacity:1;text-decoration:underline;text-underline-offset:.23em}
+
+.system .worksIntro{margin-bottom:var(--rise,0);--caption:1}
+.system .worksIntro>.tiny{opacity:var(--caption)}
+.system .worksIntro>.bar{transform:translateY(var(--rise,0px))}
+.system .type-stage{display:flex;flex-direction:column;justify-content:center}
+.system.selected-group .worksIntro h1{font-size:8.15vw}
+.celestial button{opacity:var(--labels,0)!important}
+.celestial[data-view=system] button:not(:disabled),.celestial[data-view=system] button:not(:disabled) span{pointer-events:auto}
+.celestial[data-view=system] button:disabled{visibility:hidden}
+.celestial canvas{mask-image:linear-gradient(transparent,#000 12%,#000 91%,transparent)}
+.system #app>header{z-index:4!important}
+.system .worksIntro:has([data-view=system]) h1{visibility:hidden}
+.system #app{overflow-anchor:none}
+#skySwitch{position:absolute;right:0;top:1em;z-index:3;font:400 12px/1.5 Han;padding:8px;display:none}
+@media (max-width:800px),(any-pointer:coarse){
+ #skySwitch{display:block}
+ .system .worksIntro>.tiny{max-width:72%}
+}
+@media(max-width:800px){
+ .system .type-stage{min-height:36.74vw}
+ .system.selected-group .worksIntro h1{font-size:13.6vw}
+ .celestial button span{font-size:12px;}
+ #showAll{height:calc(32px + 1.45em)}
+}
+
+/* The label of an occulted body remains a separate target. */
+.celestial[data-view=system] button.behind:not(:disabled){pointer-events:none}
+.celestial button.behind span{color:var(--tone)}
