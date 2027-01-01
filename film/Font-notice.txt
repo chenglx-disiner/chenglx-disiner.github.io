@@ -1,0 +1,7 @@
+全片中文、数字、标点、代码字符使用同一字库。Noto Serif CJK SC Regular，Version 2.003，© 2017-2024 Adobe (http://www.adobe.com/).
+Noto.otf 为原始 NotoSerifCJKsc-Regular.otf，仅更改文件名。
+https://raw.githubusercontent.com/notofonts/noto-cjk/Serif2.003/Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Regular.otf
+SHA256 2a2eae2628df83556c54018c41e20fa532c1b862c5256ae8b3f23feb918d12ca
+许可全文见 NotoSerifCJK-OFL.txt
+https://raw.githubusercontent.com/notofonts/noto-cjk/Serif2.003/Serif/LICENSE
+SIL Open Font License 1.1 允许商业使用及按条件随项目分发，字体不得单独销售。保留本说明及许可。

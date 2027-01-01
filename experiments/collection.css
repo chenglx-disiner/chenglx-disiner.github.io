@@ -1,0 +1,59 @@
+#index,#archive{padding:0 var(--pad);min-height:100svh;display:flex;flex-direction:column;justify-content:space-between}
+#index{background:#171819;color:#faf9f6}
+.folio,.credit,.intro,.save,.paperhead,#people button{display:flex;justify-content:space-between;align-items:center;gap:1em}
+.folio{padding:24px 0;border-bottom:1px solid #8887;font-size:13px}
+.screen{display:grid;grid-template-columns:35fr 61fr;align-items:center;gap:5vw;padding:5vh 0}
+.screen nav a{display:grid;grid-template-columns:2.6em 1fr auto;padding:clamp(20px,3.3vh,46px) 0;border-top:1px solid #ffffff38;color:#aaaead;align-items:baseline}
+.screen nav a:last-child{border-bottom:1px solid #ffffff38}
+.screen nav span,.intro h2{font:500 clamp(22px,2.7vw,64px)/1.3 Han;letter-spacing:-.055em}
+.screen nav em{display:block;font:400 12px/1.4 Han;letter-spacing:.03em;margin-top:10px}
+.screen nav i{font:normal 22px Han}
+.screen nav a:is(:hover,[aria-current=true]){color:white;opacity:1}
+.screen nav [aria-current=true] small{color:#ffb782}
+.filmstage{position:relative;aspect-ratio:40/17;background:black}
+video,.watch{position:absolute;inset:0;width:100%;height:100%;display:block}
+.watch:not([hidden]){display:grid;place-items:center;background:#0001}
+.watch[hidden]{display:none}
+.watch span{width:clamp(54px,6vw,110px);aspect-ratio:1;border:1px solid white;border-radius:50%;display:grid;place-items:center;background:#0003}
+.watch span:after{content:"";border:10px solid transparent;border-left:16px solid white;margin-left:14px}
+.credit{margin:14px 0 24px;font-size:13px}
+.reelstrip{display:flex;gap:10px}
+.reelstrip button{flex:1;min-width:0;position:relative;background:black}
+.reelstrip img{aspect-ratio:40/17;object-fit:cover}
+.reelstrip span{position:absolute;bottom:5px;left:7px;color:white;text-shadow:0 0 4px black;font-size:12px}
+.down{padding:20px 0;border-top:1px solid #ffffff45;font-size:13px}
+#archive{background:#f3f2ec;justify-content:start;padding-bottom:8vh}
+.intro{padding:6vh 0;align-items:end}
+.intro h2{font-size:clamp(36px,5vw,90px)}
+.intro p{line-height:1.8;color:#515954}
+.desk{display:grid;grid-template-columns:30% 1fr;min-height:52vh;color:#182d25}
+.desk aside,.paper{padding:clamp(20px,3vw,60px)}
+.desk aside{background:#163f34;color:#fbfff9}
+.desk h3{font:500 20px Han}
+#people{margin:22px 0 32px}
+#people button{width:100%;border-top:1px solid #ffffff36;padding:14px 12px;font-size:16px}
+#people [aria-pressed=true]{background:#e0f5c3;color:#163f34}
+.dates{display:grid;gap:12px}
+.dates label{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:12px}
+.dates input{color-scheme:dark;appearance:auto;background:none;cursor:auto;color:white;border:0;border-bottom:1px solid #ffffff45;width:140px;height:38px;touch-action:auto}
+#restore{font-size:12px;margin-top:18px;text-decoration:underline;text-underline-offset:4px}
+.paper{display:flex;flex-direction:column;background:#fffefa}
+.paperhead{border-bottom:1px solid #163f34;padding-bottom:20px}
+#lines{font-size:16px;padding:16px 0}
+#lines div{display:grid;grid-template-columns:9em 4em 1fr;align-items:baseline;padding:16px 0;border-bottom:1px solid #163f3422}
+#lines span:first-child,#total{font-size:13px;color:#65766f}
+#lines span:nth-child(2){font-weight:600}
+.save{margin-top:auto;padding-top:24px}
+.save select{background:transparent;border:0;color:inherit;padding:10px 0;font-family:Han}
+.save button{background:#163f34;color:white;padding:14px 26px}
+.save button:disabled{opacity:.4;cursor:default}
+@media(max-width:950px){.desk{grid-template-columns:34% 1fr}.desk aside,.paper{padding:20px}#lines div{grid-template-columns:8em 1fr;gap:7px}#lines span:last-child{grid-column:1/-1}.screen{gap:3vw}}
+@media(max-width:760px){
+.folio,.credit{font-size:11px}.folio{padding:18px 0}.folio span:nth-child(2){display:none}
+.screen,.desk{display:block}.screen{padding:3vh 0}.screen nav a{padding:12px 0;grid-template-columns:2em 1fr auto}.screen nav span{font-size:20px}.screen nav em{font-size:11px;margin-top:3px}
+.projection{margin-top:26px}.credit{margin:10px 0 14px}.reelstrip{gap:5px}.reelstrip span{font-size:10px}
+.intro{display:block;padding:32px 0}.intro p{margin-top:14px;font-size:13px}
+#people{display:flex;margin:14px 0}#people button{font-size:14px;padding:12px 8px;gap:4px}
+.dates{gap:4px}#lines{font-size:14px}.save{flex-wrap:wrap}.save button{padding:12px 16px}.save label,.save select{font-size:12px}
+}
+.desk aside{position:static;margin:0;display:block;pointer-events:auto}

@@ -225,3 +225,8 @@ header.nav-a .nav-a-home svg{width:17px;height:17px}
  header.nav-a .nav-a-works strong{font-size:20px}
  header.nav-a .nav-a-works svg{width:14px;height:20px}
 }
+
+header.nav-a .nav-a-experiments{margin-left:clamp(24px,4vw,70px);font:700 clamp(12px,1.15vw,20px)/1.6 Han} .detail-nav{display:flex;gap:3vw;align-items:end}.detail-nav a{text-align:center}.detail-header .detail-nav strong{font-family:Han;font-size:clamp(14px,1.5vw,24px)}.nav-more{display:none}@media(max-width:800px){header.nav-a{align-items:flex-start}header.nav-a .nav-a-brand{max-width:none;margin-right:auto}header.nav-a .nav-a-works{margin-left:8px}header.nav-a .nav-a-works strong{font-size:16px}header.nav-a .nav-a-experiments{margin-left:10px;font-size:13px;line-height:1.7}header.nav-a .nav-a-home{display:none}.nav-more{display:block;position:relative;margin-left:8px}.nav-more summary{font-size:17px;line-height:1.2}.nav-more a{position:absolute;right:0;top:28px;background:white;padding:12px;z-index:100;white-space:nowrap}.detail-header{grid-template-columns:1fr auto;gap:10px}.detail-header> a:last-child{display:none}.detail-nav{gap:12px}.detail-header .detail-nav strong{font-size:10px}.detail-header .detail-nav span{font-size:11px}.detail-header>a:first-child strong{font-size:18px}}
+.nav-more summary:after{content:none}
+
+.nav-more a{color:#151515}
