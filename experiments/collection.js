@@ -15,7 +15,7 @@ function choose(key){
  strip.replaceChildren();
  for(const sec of [22,76,130]){
   const btn=document.createElement('button');
-  btn.innerHTML='<img alt="" src="frame'+num+'-'+sec+'.jpg"><span>'+time(sec)+'</span>';
+  btn.innerHTML='<img loading="lazy" decoding="async" alt="" src="frame'+num+'-'+sec+'.jpg"><span>'+time(sec)+'</span>';
   btn.setAttribute('aria-label','从 '+time(sec)+' 播放');
   btn.onclick=()=>{video.currentTime=sec;start()};strip.append(btn);
  }

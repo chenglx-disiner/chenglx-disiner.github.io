@@ -1,0 +1,11 @@
+The following WOFF2 files were subset from the original fonts distributed here.
+Only portfolio characters and their layout dependencies are included. The full
+fonts remain available as fallback. No outlines have been redrawn.
+
+han-portfolio.woff2 — NotoSansCJKsc-Regular.otf 2.004
+https://github.com/notofonts/noto-cjk/tree/Sans2.004
+SIL OFL 1.1 (NotoSansCJK-OFL.txt)
+
+cormorant-portfolio.woff2 — CormorantGaramond-VF.ttf 4.001
+https://github.com/CatharsisFonts/Cormorant
+SIL OFL 1.1 (CormorantGaramond-OFL.txt)

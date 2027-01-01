@@ -4,7 +4,7 @@ const e=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 let groupKey='',skyNav=null;
 function scopePath(){return groupKey?'?group='+groupKey:''}
 const num=i=>String(i).padStart(2,'0'), url=w=>'/work/'+w.slug+scopePath();
-const image=(f,lazy=false)=>'<img '+(lazy?'loading="lazy" ':'')+'src="/'+e(f.src)+'" alt="'+e(f.alt)+'" style="aspect-ratio:'+(Number(f.ratio)||'auto')+'">';
+const image=(f,lazy=false)=>'<img '+(lazy?'loading="lazy" decoding="async" ':'')+'src="/'+e(f.src)+'" alt="'+e(f.alt)+'" style="aspect-ratio:'+(Number(f.ratio)||'auto')+'">';
 const arrow='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 37 37 3M5 3H37V35" fill="none" stroke="currentColor" stroke-width="4"/></svg>';
 const app=$('#app'), contact=$('#contact'), light=$('#light');
 const path=(location.pathname.replace(/\/$/,'')||'/'), home=path==='/', index=path==='/works';
@@ -20,7 +20,7 @@ function footer(){
 }
 function land(){
  return '<main><section class="landing"><div class="tiny">'+e(p.major)+' / ' + T('VISUAL COMMUNICATION') + '</div><h1>'+e(p.hero)+'</h1><div class="zh">'+e(p.zh)+'</div><div class="three moves"><span class="tiny">'+e(p.line)+'</span><a href="/works">' + T('查看作品') + ' '+arrow+'</a><a href="#about">' + T('认识我 ↓') + '</a></div></section>'+
- (p.slides.length?'<section class="reel"><div class="bar"><span>' + T('影像选集 / SELECTED VIEWS') + '</span><div><button id="back" aria-label="上一帧">←</button><span id="count"></span><button id="forward" aria-label="下一帧">→</button><button id="play"></button>'+motion()+'</div></div><div class="frames">'+p.slides.map((s,i)=>image(s,i>0)).join('')+'</div><div class="tiny" id="cap"></div></section>':'')+
+ (p.slides.length?'<section class="reel"><div class="bar"><span>' + T('影像选集 / SELECTED VIEWS') + '</span><div><button id="back" aria-label="上一帧">←</button><span id="count"></span><button id="forward" aria-label="下一帧">→</button><button id="play"></button>'+motion()+'</div></div><div class="frames">'+p.slides.map((s,i)=>i===0?image(s):image(s,true).replace('src="','data-src="')).join('')+'</div><div class="tiny" id="cap"></div></section>':'')+
  '<section id="about"><div class="bio"><div class="tiny">' + T('关于我 / ABOUT') + '</div><h2>' + T('你好，我是') + e(p.name)+'。</h2><p>'+[p.realName,p.school,p.major,p.status].map(e).filter(Boolean).join(' · ')+'</p><p class="intro">'+e(p.about)+'</p><a href="mailto:'+e(p.email)+'">'+e(p.email)+'</a>　'+copy()+'<a class="about-link" href="/works">'+T('查看作品')+' ↗</a></div><div class="chapters">'+p.bio.map((b,i)=>'<div><h3>'+symbol(Object.keys(cursorShapes)[i%4])+e(b.title)+'</h3><p>'+e(b.text)+'</p></div>').join('')+'</div></section></main>';
 }
 function reel(){
@@ -29,7 +29,11 @@ function reel(){
  const watch=new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;show(0)});
  const show=step=>{
    i=(i+step+p.slides.length)%p.slides.length;
-   all('.frames img').forEach((im,n)=>{im.classList.toggle('on',i===n);im.setAttribute('aria-hidden',n!==i)});
+   const frames=all('.frames img');
+   for(const n of (inView||step?[i,(i+1)%frames.length,(i+frames.length-1)%frames.length]:[i])){
+     const im=frames[n];if(im.dataset.src){im.loading='eager';im.src=im.dataset.src;delete im.dataset.src}
+   }
+   frames.forEach((im,n)=>{im.classList.toggle('on',i===n);im.setAttribute('aria-hidden',n!==i)});
    $('#cap').textContent=p.slides[i].caption;
    $('#count').textContent=num(i+1)+' / '+num(p.slides.length);
    $('#play').textContent=W(paused?'播放':'暂停');
@@ -43,16 +47,16 @@ function reel(){
  watch.observe($('.frames'));show(0);
 }
 const cover=w=>w.cover?image({src:w.cover,alt:w.coverAlt,ratio:w.ratio}):'<div class="typeCover" style="background:'+e(w.color)+'"><span>'+e(w.english)+'</span><b>'+e(w.title)+'</b><span>'+e(w.kind)+'　'+e(w.year)+'</span></div>';
-function card(w){
+function card(w,lazy=false){
  const src=w.preview||w.cover;
- return src?image({src,alt:w.preview?w.previewAlt||w.title:w.coverAlt,ratio:w.preview?w.previewRatio:w.ratio}):cover(w)
+ return src?image({src,alt:w.preview?w.previewAlt||w.title:w.coverAlt,ratio:w.preview?w.previewRatio:w.ratio},lazy):cover(w)
 }
 const label=(w,i)=>'<span class="id">'+symbol(categoryShape(w.category))+num(i+1)+'　/　'+e(w.category)+'</span>';
 function listing(){
  const title=Celestial.heading(groupKey);
  return '<main><section class="worksIntro"><div class="tiny">'+e(p.workIntro)+'　/　'+T('SELECTED WORKS') + '</div><div class="type-stage"><h1>'+e(title)+'</h1></div>'+Celestial.markup()+'<div class="bar"><span>'+e(p.field)+'</span><a href="#exhibit">' + T('向下浏览 ↓') + '</a></div></section>'+
  '<div class="index-heading"><a id="showAll" href="/works" hidden>↖ '+T('全部作品')+'</a></div><details id="directory"><summary class="bar"><span>'+T('全部作品')+'　/　'+num(works.length)+' ' + T('PROJECTS') + '</span></summary><div class="catalog">'+works.map((w,i)=>'<a href="#p-'+w.slug+'"><small>'+num(i+1)+'</small>'+e(w.title)+' ↘</a>').join('')+'</div></details>'+
- '<section id="exhibit"><div class="scape" aria-hidden="true"><div></div><div></div></div><div class="bar">' + T('项目浏览 / PROJECTS') + ' '+motion()+'</div><div class="pair"><div class="stream">'+works.map((w,i)=>'<article id="p-'+w.slug+'"><a class="entry" href="'+url(w)+'">'+label(w,i)+'<h2>'+e(w.title)+' '+arrow+'</h2><p>'+e(w.summary)+'</p><small>'+e(w.kind)+'　'+e(w.year)+'</small><div class="mobilePic">'+card(w)+'</div></a></article>').join('')+'</div><aside><a id="preview"></a></aside></div></section></main>';
+ '<section id="exhibit"><div class="scape" aria-hidden="true"><div></div><div></div></div><div class="bar">' + T('项目浏览 / PROJECTS') + ' '+motion()+'</div><div class="pair"><div class="stream">'+works.map((w,i)=>'<article id="p-'+w.slug+'"><a class="entry" href="'+url(w)+'">'+label(w,i)+'<h2>'+e(w.title)+' '+arrow+'</h2><p>'+e(w.summary)+'</p><small>'+e(w.kind)+'　'+e(w.year)+'</small><div class="mobilePic">'+card(w,true)+'</div></a></article>').join('')+'</div><aside><a id="preview"></a></aside></div></section></main>';
 }
 function sync(){
  const cards=all('article'),side=$('#preview'),desk=matchMedia('(min-width:801px)');
